@@ -1,0 +1,9 @@
+🛠️ Stacks utilizadas
+TecnologiaUsoHTML5Estrutura semântica da aplicaçãoCSS3 + CSS GridLayout responsivo com Grid de 2 colunas (sidebar + main), além de CSS Variables, animações e efeitosJavaScript (ES6+)Toda a lógica de estado, filtros, CRUD de transações e renderização dinâmicaChart.js 4.4Gráfico de barras (Receitas × Despesas) e gráfico de rosca por categoria (Doughnut)Google FontsTipografia: Syne (títulos bold) + DM Mono (dados e interface)
+
+📋 Apresentação para Portfólio
+
+FinFlow — Dashboard de Finanças Pessoais
+Aplicação web interativa para controle financeiro pessoal, construída com HTML, CSS Grid, JavaScript puro e Chart.js. O projeto exibe receitas e despesas em gráficos de barras e pizza, permite filtrar por mês, adicionar novas transações via modal animado, e apresenta um resumo visual com barras de progresso por categoria. Todo o estado é gerenciado em memória com JS vanilla, sem dependência de frameworks, demonstrando domínio de manipulação de DOM, lógica de dados e design system com CSS Variables.
+Destaques técnicos: CSS Grid de dupla coluna, tema dark com noise texture, animações de entrada staggeradas, gráficos dinâmicos com Chart.js, modal com backdrop-filter e toast notification.
+

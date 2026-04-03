@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinFlow — Dashboard de Finanças</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="logo">⬡ <span>Fin</span>Flow</div>
+
+    <div class="nav-label">Principal</div>
+    <div class="nav-item active" data-view="dashboard"><span class="icon">◉</span> Dashboard</div>
+    <div class="nav-item" data-view="transactions"><span class="icon">↕</span> Transações</div>
+    <div class="nav-item" data-view="categories"><span class="icon">◈</span> Categorias</div>
+
+    <div class="nav-label">Análise</div>
+    <div class="nav-item" data-view="reports"><span class="icon">▦</span> Relatórios</div>
+    <div class="nav-item" data-view="goals"><span class="icon">◎</span> Metas</div>
+
+    <div class="nav-label">Conta</div>
+    <div class="nav-item" data-view="settings"><span class="icon">⊙</span> Configurações</div>
+
+    <div class="sidebar-footer">
+      <div class="user-name">João Silva</div>
+      <div class="user-plan">● Plano Pessoal</div>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-title">Visão Geral</div>
+    <div class="header-actions">
+      <div class="month-filter" id="monthFilter"></div>
+      <button class="btn-add" onclick="openModal()">+ Nova transação</button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="mainContent">
+    <!-- DASHBOARD VIEW -->
+    <div id="view-dashboard" class="content-view">
+      <!-- SUMMARY CARDS -->
+      <div class="summary-grid">
+      <div class="card income">
+        <div class="card-glow"></div>
+        <div class="card-label">Receita total</div>
+        <div class="card-value" id="totalIncome">R$ 0</div>
+        <div class="card-diff"><span class="up">↑ 12%</span> vs mês anterior</div>
+      </div>
+      <div class="card expense">
+        <div class="card-glow"></div>
+        <div class="card-label">Despesas totais</div>
+        <div class="card-value" id="totalExpense">R$ 0</div>
+        <div class="card-diff"><span class="down">↑ 4%</span> vs mês anterior</div>
+      </div>
+      <div class="card balance">
+        <div class="card-glow"></div>
+        <div class="card-label">Saldo líquido</div>
+        <div class="card-value" id="totalBalance">R$ 0</div>
+        <div class="card-diff"><span class="up">↑ 8%</span> vs mês anterior</div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-row">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Receitas × Despesas</div>
+          <span class="panel-tag tag-blue">Mensal</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Gastos por Categoria</div>
+          <span class="panel-tag tag-pink">Pizza</span>
+        </div>
+        <div class="chart-wrap" style="height:180px;">
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="pie-legend" id="pieLegend"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-row">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Últimas transações</div>
+          <span class="panel-tag tag-green" id="txCount">0 registros</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th style="text-align:right">Valor</th>
+                <th style="width: 50px; text-align:right"></th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Resumo Mensal</div>
+          <span class="panel-tag tag-blue" id="currentMonthLabel"></span>
+        </div>
+        <div class="resumo-list" id="resumoList"></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- TRANSACTIONS VIEW (Initially hidden or shown as a full list) -->
+    <div id="view-transactions" class="content-view" style="display:none">
+       <!-- We will move the transaction logic here later or reuse the panel -->
+       <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Todas as Transações</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Descrição</th>
+                  <th>Data</th>
+                  <th>Tipo</th>
+                  <th style="text-align:right">Valor</th>
+                  <th style="width: 50px; text-align:right"></th>
+                </tr>
+              </thead>
+              <tbody id="fullTxTableBody"></tbody>
+            </table>
+          </div>
+       </div>
+    </div>
+
+    <!-- PLACEHOLDERS FOR OTHER VIEWS -->
+    <div id="view-categories" class="content-view" style="display:none; padding:40px; text-align:center; color:var(--muted)">Categorias — Em breve</div>
+    <div id="view-reports" class="content-view" style="display:none; padding:40px; text-align:center; color:var(--muted)">Relatórios — Em breve</div>
+    <div id="view-goals" class="content-view" style="display:none; padding:40px; text-align:center; color:var(--muted)">Metas — Em breve</div>
+    <div id="view-settings" class="content-view" style="display:none; padding:40px; text-align:center; color:var(--muted)">Configurações — Em breve</div>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Nova Transação</div>
+    <div class="type-toggle">
+      <div class="type-btn active-in" id="btnIn" onclick="setType('income')">↑ Receita</div>
+      <div class="type-btn" id="btnOut" onclick="setType('expense')">↓ Despesa</div>
+    </div>
+    <div class="field">
+      <label>Descrição</label>
+      <input type="text" id="txDesc" placeholder="Ex: Freelance design...">
+    </div>
+    <div class="field">
+      <label>Valor (R$)</label>
+      <input type="number" id="txValue" placeholder="0,00" min="0" step="0.01">
+    </div>
+    <div class="field">
+      <label>Categoria</label>
+      <select id="txCat">
+        <option value="Moradia">🏠 Moradia</option>
+        <option value="Alimentação">🍔 Alimentação</option>
+        <option value="Transporte">🚗 Transporte</option>
+        <option value="Saúde">💊 Saúde</option>
+        <option value="Lazer">🎮 Lazer</option>
+        <option value="Educação">📚 Educação</option>
+        <option value="Salário">💼 Salário</option>
+        <option value="Freelance">💻 Freelance</option>
+        <option value="Outros">📦 Outros</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Data</label>
+      <input type="date" id="txDate">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" id="btnConfirm" onclick="saveTransaction()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Transação salva com sucesso!</div>
+
+<script src="app.js"></script>
+</body>
+</html>
